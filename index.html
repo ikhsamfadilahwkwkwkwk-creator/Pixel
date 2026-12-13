@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#090608" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="assets/ui/currency/coin_3x.png" type="image/png" />
+  <title>Obsidian Tower Roguelike</title>
+  <link rel="stylesheet" href="src/styles.css" />
+</head>
+<body>
+  <div class="mobile-shell" id="shell">
+    <header class="topbar">
+      <div class="hud-row"><span id="hud-level">LV.1</span><span id="hud-coins">0G</span></div>
+      <div class="bar"><i id="hud-hp-fill"></i><b id="hud-hp">TOWER</b></div>
+      <div class="bar cd"><i id="hud-cd-fill"></i><b id="hud-cd">CIRCLE</b></div>
+    </header>
+    <main class="arena-wrap"><canvas id="game" width="360" height="480"></canvas>
+      <div id="toast" class="toast" hidden></div>
+      <div id="overlay" class="overlay" hidden></div>
+    </main>
+    <section id="drawer" class="drawer" hidden>
+      <div id="drawer-slots"><div id="slots"></div><div id="pending"></div><div id="synergy"></div></div>
+      <div id="drawer-skills" hidden><canvas id="tree" width="340" height="560"></canvas><div id="tree-info"></div></div>
+    </section>
+    <nav class="bottom-bar">
+      <button id="btn-slots" class="tab-btn">SLOTS (7)</button>
+      <button id="btn-tree" class="tab-btn">SKILLS</button>
+      <button id="btn-siege" class="gold-btn">SIEGE</button>
+    </nav>
+  </div>
+  <script type="module" src="src/game.js"></script>
+</body>
+</html>
