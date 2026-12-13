@@ -1,0 +1,30 @@
+name: Unzip Assets
+on:
+  push:
+    paths:
+      - "assets.zip"
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract assets.zip into assets/
+        run: |
+          mkdir -p assets
+          unzip -o assets.zip -d tmp_assets
+          if [ -d tmp_assets/assets ]; then
+            cp -rf tmp_assets/assets/* assets/
+          else
+            cp -rf tmp_assets/* assets/
+          fi
+          rm -rf tmp_assets assets.zip
+      - name: Commit extracted assets
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Extract pixel assets" || exit 0
+          git push
+          
